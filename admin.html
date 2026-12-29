@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Hadiqa bookings</title>
+<style>body{font:16px/1.6 system-ui;background:#F7F3EB;color:#3B281E;max-width:760px;margin:auto;padding:24px}input,button{font:inherit;padding:10px 14px;border:1px solid #3B281E;border-radius:2px;background:none;color:inherit}article{border-bottom:1px solid #3b281e30;padding:16px 0}article button{margin:8px 8px 0 0}</style>
+<h1>Hadiqa bookings</h1><form id="f"><input id="k" type="password" placeholder="Admin key" required> <button>Show bookings</button></form><main id="list"></main>
+<script>
+const call=(o={})=>fetch('/api/reservations',{...o,headers:{'x-admin-key':k.value,'Content-Type':'application/json'}}).then(async r=>{const j=await r.json();if(!r.ok)throw Error(j.error);return j});
+const el=(t,x)=>Object.assign(document.createElement(t),{textContent:x});
+const show=e=>list.replaceChildren(el('p',e.message));
+const load=()=>call().then(rows=>list.replaceChildren(...(rows.length?rows.map(r=>{const a=el('article','');a.append(el('strong',`${r.day} ${r.slot} · ${r.name}, party of ${r.party}`),el('div',`${r.phone} · ${r.status}`),el('div',r.note||''));
+for(const[label,status]of[['Confirm','confirmed'],['Decline','declined']]){const b=el('button',label);b.onclick=()=>call({method:'PATCH',body:JSON.stringify({id:r.id,status})}).then(load,show);a.append(b)}return a}):[el('p','No upcoming bookings.')]))).catch(show);
+f.onsubmit=e=>{e.preventDefault();load()};
+</script>

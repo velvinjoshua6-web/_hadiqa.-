@@ -1,0 +1,158 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hadiqa — Eclectic Global Cuisine</title>
+<meta name="claude:search" content="Website for Hadiqa, an eclectic global restaurant in a garden setting. Visitors can read its story, browse a tabbed menu, open photos in a lightbox and fill in a reservation inquiry. Warm cream and dark brown design with a moving conveyor belt of Hadiqa boxes and dishes.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Plus+Jakarta+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--cream:#F7F3EB;--beige:#EAE1D3;--ink:#3B281E;--deep:#2B1D16;--taupe:#6F5E51;--line:#3b281e30;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Plus Jakarta Sans',system-ui,sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(76px + env(safe-area-inset-top,0px))}
+body{background:var(--cream);color:var(--ink);font:16px/1.7 var(--sans)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--cream);z-index:10}
+h2,.lead{font:500 clamp(2.2rem,4.5vw,3.5rem)/1.1 var(--serif);margin-bottom:24px}
+a{color:inherit;text-decoration:none}a:hover{text-decoration:underline;text-underline-offset:5px}
+img{display:block;width:100%;height:auto}
+.wrap{max-width:1200px;margin:auto;padding-inline:clamp(20px,4vw,40px)}
+section{padding-block:clamp(64px,9vw,120px)}.beige{background:var(--beige)}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--cream);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+.brand{width:116px}
+nav{display:flex;gap:32px;align-items:center;font-size:.92rem}
+.btn{display:inline-block;font:600 .9rem var(--sans);padding:12px 24px;border:1px solid var(--ink);background:var(--ink);color:var(--cream);border-radius:2px;cursor:pointer;text-align:center}
+.btn:hover{background:var(--deep);text-decoration:none}.btn.alt{background:none;color:var(--ink)}.btn.alt:hover{background:var(--beige)}
+#burger{display:none}
+:focus-visible{outline:2px solid #a8483f;outline-offset:3px}
+.hero,.two,.visit{display:grid;gap:clamp(32px,6vw,88px);align-items:center}
+.hero{grid-template-columns:5fr 7fr;padding-block:clamp(32px,6vw,88px)}
+.hero h1{max-width:360px;margin-bottom:32px}.hero .lead{font-size:clamp(1.8rem,3vw,2.6rem)}
+.acts{display:flex;gap:12px;flex-wrap:wrap}
+.two{grid-template-columns:7fr 5fr}.two p+p{margin-top:16px}
+.z{display:block;width:100%;border:0;background:none;overflow:hidden;position:relative;cursor:zoom-in;font:inherit}
+.z img{transition:transform .8s}.z:hover img{transform:scale(1.04)}
+.z span{position:absolute;inset:auto 0 0;padding:8px 12px;background:#2b1d16d9;color:var(--cream);font-size:.8rem;text-align:left;opacity:0;transition:opacity .3s}
+.z:hover span,.z:focus-visible span{opacity:1}@media(hover:none){.z span{opacity:1}}
+.tabs{display:flex;gap:28px;border-bottom:1px solid var(--line);margin-bottom:40px;overflow-x:auto}
+.tabs button{background:none;border:0;border-bottom:2px solid transparent;padding:10px 0;font:500 1.45rem var(--serif);color:var(--taupe);cursor:pointer}
+.tabs [aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+.dishes{display:flex;flex-wrap:wrap;gap:40px;align-items:flex-end;margin-bottom:32px}
+.dishes figure{flex:1 1 220px}
+.row{display:flex;align-items:baseline;gap:10px;font:600 1.3rem/1.3 var(--serif);margin-top:12px}.row i{flex:1;border-bottom:1px dotted var(--taupe)}.row b{font-weight:600;white-space:nowrap}
+.items{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));column-gap:64px}
+.it{padding-bottom:14px;border-bottom:1px solid var(--line)}.it small{color:var(--taupe)}
+.gal{display:grid;grid-template-columns:5fr 4fr 3fr;gap:24px;align-items:start}.gal>:nth-child(2){margin-top:72px}.gal>:nth-child(3){max-width:260px}
+.visit{grid-template-columns:1fr 1fr;align-items:start}
+dl{display:grid;grid-template-columns:90px 1fr;gap:10px 16px}dt{color:var(--taupe)}
+.find{display:flex;flex-wrap:wrap;gap:16px;margin-top:32px}.find figure{width:200px;font-size:.82rem;color:var(--taupe)}
+.map{flex:1 1 220px;min-height:200px;border:1px solid var(--line);background:var(--beige);display:grid;place-content:center;text-align:center;padding:16px;gap:12px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:18px}label{font-size:.85rem}.full{grid-column:1/-1}
+input,select,textarea{display:block;width:100%;margin-top:4px;padding:11px;background:none;border:1px solid #3b281e66;border-radius:2px;font:16px var(--sans);color:var(--ink)}
+footer{background:var(--deep);color:var(--cream);padding-block:64px 32px}
+footer .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:40px}footer .cols a{display:block}footer img{max-width:220px}
+.legal{border-top:1px solid #f7f3eb33;margin-top:48px;padding-top:24px;font-size:.82rem}
+dialog{margin:auto;border:0;background:var(--cream);padding:16px;max-width:92vw;text-align:center}dialog::backdrop{background:#1d120dee}
+dialog img{width:auto;max-width:100%;max-height:70vh;min-width:min(520px,80vw);object-fit:contain;margin:auto}
+.js .rv{opacity:0;transform:translateY(14px);transition:opacity .8s,transform .8s}.js .rv.in{opacity:1;transform:none}
+@media(max-width:820px){#burger{display:block}
+nav{display:none;position:absolute;top:76px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:var(--cream);border-bottom:1px solid var(--line);padding:8px 24px 24px}nav.open{display:flex}nav a{padding:12px 0}nav .btn{margin-top:8px}
+.hero,.two,.visit{grid-template-columns:1fr}.hero>figure{order:-1}
+.gal{grid-template-columns:1fr 1fr}.gal>:nth-child(2){margin-top:40px}}
+@media(max-width:480px){form>label{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.js .rv{opacity:1;transform:none}}
+.belt{background:var(--deep);overflow:hidden;position:relative;padding:56px 0 0}
+.track{display:flex;width:max-content;animation:roll 30s linear infinite}
+.set{display:flex;align-items:flex-end;gap:48px;padding:0 48px 12px 0;background:repeating-linear-gradient(90deg,#7D6B5D 0 24px,#b5a596 24px 28px) bottom/28px 12px repeat-x}
+.crate{display:block;width:170px;background:var(--cream);padding:18px 20px;border-radius:3px;border-bottom:8px solid #A8483F}
+.set .plate{width:104px;height:104px;object-fit:cover;border-radius:50%;border:5px solid var(--cream)}
+.belt::after{content:"";display:block;height:28px;background:radial-gradient(circle,#EAE1D3 3px,#7D6B5D 4px 10px,#0000 11px) 0 50%/56px 28px}
+.pause{position:absolute;top:10px;right:12px;background:none;border:1px solid #f7f3eb66;color:var(--cream);font:12px var(--sans);padding:4px 10px;cursor:pointer}
+.belt.stop .track,.belt:hover .track{animation-play-state:paused}
+@keyframes roll{to{transform:translateX(-50%)}}@keyframes bob{50%{transform:translateY(-14px) rotate(5deg)}}
+.hero>figure{position:relative}.hero .bub{position:absolute;width:clamp(72px,11vw,132px);height:clamp(72px,11vw,132px);object-fit:cover;border-radius:50%;border:5px solid var(--cream);animation:bob 4s ease-in-out infinite;pointer-events:none}
+.bub.a{left:-24px;bottom:-32px}.bub.b{right:-12px;top:-32px;animation-delay:-2s}
+h2::after{content:"";display:block;width:64px;height:4px;background:#A8483F;margin-top:14px}
+.btn,.dishes figure{transition:transform .25s,background .25s}.btn:hover,.btn.alt:hover{transform:translateY(-4px);background:#A8483F;border-color:#A8483F;color:var(--cream)}
+.dishes figure:hover{transform:translateY(-8px) rotate(-1.5deg)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body>
+<header><div class="wrap"><a href="#top" class="brand"><img src="img/1.png" width="694" height="310" alt="Hadiqa"></a>
+<button id="burger" class="btn alt" aria-expanded="false" aria-controls="nav">Menu</button>
+<nav id="nav"><a href="#story">Story</a><a href="#menu">Menu</a><a href="#gallery">Gallery</a><a href="#visit">Visit</a><a class="btn" href="#visit">Reserve a Table</a></nav></div></header>
+<main id="top">
+<div class="wrap hero"><div><h1><img src="img/2.png" width="694" height="392" alt="Hadiqa, Eclectic Global Cuisine"></h1>
+<p class="lead">Come hungry, stay late. The whole world is on the menu!</p>
+<div class="acts"><a class="btn alt" href="#menu">Explore Menu</a><a class="btn" href="#visit">Reserve a Table</a></div></div>
+<figure><button class="z" data-c="The garden after dark"><img src="img/3.webp" width="1360" height="1020" alt="Lantern-lit garden tables and trees at night"></button><img class="bub a" src="img/4.jpeg" width="243" height="244" alt=""><img class="bub b" src="img/5.jpeg" width="243" height="304" alt=""></figure></div>
+
+<div class="belt"><button class="pause" aria-pressed="false">Pause</button><div class="track" aria-hidden="true"><div class="set"><span class="crate"><img src="img/1.png" width="694" height="310" alt=""></span><img class="plate" src="img/6.jpeg" width="638" height="480" alt=""><span class="crate"><img src="img/1.png" width="694" height="310" alt=""></span><img class="plate" src="img/5.jpeg" width="243" height="304" alt=""><span class="crate"><img src="img/1.png" width="694" height="310" alt=""></span><img class="plate" src="img/4.jpeg" width="243" height="244" alt=""><span class="crate"><img src="img/1.png" width="694" height="310" alt=""></span><img class="plate" src="img/7.jpeg" width="200" height="200" alt=""><span class="crate"><img src="img/1.png" width="694" height="310" alt=""></span><img class="plate" src="img/8.jpeg" width="243" height="174" alt=""></div></div></div>
+<section id="story" class="beige"><div class="wrap two rv">
+<figure><button class="z" data-c="Looking out to the garden"><img src="img/9.jpeg" width="515" height="388" alt="Dining room opening through an arch onto the garden"></button></figure>
+<div><h2>A garden first, a restaurant within it</h2>
+<p>Hadiqa is a word for garden, and the garden is where you’ll sit. Tables rest beside frangipani and tall green trees, under a high dark roof that opens wide to the light.</p>
+<p>Come for an unhurried lunch in the shade, or stay until the lamps come on. The kitchen cooks across borders: pasta and pizza, a generous burger, something sweet to share.</p></div></div></section>
+
+<section id="menu"><div class="wrap rv"><h2>From the kitchen</h2>
+<div class="tabs"><button aria-pressed="false">Starters</button><button aria-pressed="true">Mains</button><button aria-pressed="false">Desserts</button><button aria-pressed="false">Beverages</button></div>
+<div data-p="Starters" hidden><div class="items"></div></div>
+<div data-p="Mains"><div class="dishes">
+<figure style="max-width:460px"><button class="z" data-c="Burger with chips and slaw"><img src="img/6.jpeg" width="638" height="480" alt="Burger with potato chips and coleslaw"></button><figcaption class="row">Burger with chips and slaw<i></i><b>₹ —</b></figcaption></figure>
+<figure style="max-width:290px"><button class="z" data-c="Spinach and olive pizza"><img src="img/5.jpeg" width="243" height="304" alt="Pizza with spinach, olives and onion"></button><figcaption class="row">Spinach and olive pizza<i></i><b>₹ —</b></figcaption></figure>
+</div><div class="items"></div></div>
+<div data-p="Desserts" hidden><div class="dishes">
+<figure style="max-width:300px"><button class="z" data-c="Molten chocolate cake"><img src="img/4.jpeg" width="243" height="244" alt="Chocolate lava cake with ice cream"></button><figcaption class="row">Molten chocolate cake<i></i><b>₹ —</b></figcaption></figure>
+<figure style="max-width:300px"><button class="z" data-c="Chocolate-crumb cheesecake"><img src="img/8.jpeg" width="243" height="174" alt="Slice of chocolate-crumb cheesecake"></button><figcaption class="row">Chocolate-crumb cheesecake<i></i><b>₹ —</b></figcaption></figure>
+</div><div class="items"></div></div>
+<div data-p="Beverages" hidden><div class="items"></div></div></div></section>
+
+<section id="gallery" class="beige"><div class="wrap rv"><h2>Around the garden</h2><div class="gal">
+<button class="z" data-c="Courtyard tables in the afternoon"><img src="img/10.jpeg" width="399" height="501" alt="Courtyard with red and white chairs"><span>Courtyard in the afternoon</span></button>
+<button class="z" data-c="Lunch beyond the frangipani"><img src="img/11.jpeg" width="338" height="450" alt="Guests dining, seen through frangipani branches"><span>Lunch beyond the frangipani</span></button>
+<button class="z" data-c="Pasta and cake for the table"><img src="img/7.jpeg" width="200" height="200" alt="Two pasta dishes and two cake slices"><span>Pasta and cake to share</span></button>
+</div></div></section>
+
+<section id="visit"><div class="wrap visit rv"><div><h2>Visit us</h2>
+<dl><dt>Address</dt><dd>[Street, area, city]</dd><dt>Hours</dt><dd>[Days] · [opening – closing]</dd><dt>Phone</dt><dd>[+91 00000 00000]</dd><dt>Email</dt><dd>[hello@your-domain]</dd></dl>
+<div class="find"><figure><button class="z" data-c="Look for this sign"><img src="img/12.jpeg" width="200" height="200" alt="Hadiqa signboard at the entrance"></button><figcaption>Look for this sign.</figcaption></figure>
+<div class="map"><p>Map embed goes here</p><a class="btn alt" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Hadiqa+restaurant">Open in Google Maps</a></div></div></div>
+<div><h2>Reserve a table</h2><form id="res">
+<label class="full">Name<input name="n" required autocomplete="name"></label>
+<label class="full">Phone<input type="tel" name="p" required autocomplete="tel"></label><input name="website" autocomplete="off" hidden><label>Date<input type="date" name="d" required></label><label>Time<input type="time" name="t" required></label>
+<label class="full">Party size<select name="s"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7 or more</option></select></label>
+<label class="full">Special note<textarea name="m" rows="3"></textarea></label>
+<button class="btn full">Send inquiry</button><p class="full" id="msg" role="status"></p></form></div></div></section>
+</main>
+<footer><div class="wrap"><div class="cols"><div><img src="img/13.png" width="694" height="392" alt="Hadiqa, Eclectic Global Cuisine"></div>
+<div><a href="#story">Story</a><a href="#menu">Menu</a><a href="#gallery">Gallery</a><a href="#visit">Visit</a></div>
+<div><p>[Street, area, city]</p><p>[+91 00000 00000]</p><p>[hello@your-domain]</p></div>
+<div><a href="#">Instagram</a><a href="#">Facebook</a></div></div>
+<p class="legal">© <span id="yr"></span> Hadiqa. All rights reserved.</p></div></footer>
+<dialog id="lb"><img alt=""><p></p><form method="dialog" style="display:block"><button class="btn">Close</button></form></dialog>
+<script>
+// Edit dishes here: [name, description, price]
+const item=(n)=>[n,'Short description of the dish','₹ —'];
+const MENU={
+Starters:[item('Starter one'),item('Starter two'),item('Starter three'),item('Starter four')],
+Mains:[item('Pasta one'),item('Pasta two'),item('Main three'),item('Main four')],
+Desserts:[item('Dessert three'),item('Dessert four')],
+Beverages:[['Drink one','Short description','₹ —'],['Drink two','Short description','₹ —'],['Drink three','Short description','₹ —'],['Drink four','Short description','₹ —']]};
+const $=s=>document.querySelectorAll(s);
+$('[data-p]').forEach(p=>p.querySelector('.items').innerHTML=MENU[p.dataset.p].map(([n,d,c])=>`<div class="it"><div class="row">${n}<i></i><b>${c}</b></div><small>${d}</small></div>`).join(''));
+$('.tabs button').forEach(b=>b.onclick=()=>{$('.tabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('[data-p]').forEach(p=>p.hidden=p.dataset.p!==b.textContent)});
+const nav=document.getElementById('nav'),bg=document.getElementById('burger');
+const menu=o=>{nav.classList.toggle('open',o);bg.setAttribute('aria-expanded',o);bg.textContent=o?'Close':'Menu'};
+bg.onclick=()=>menu(!nav.classList.contains('open'));nav.onclick=e=>{if(e.target.tagName==='A')menu(false)};
+addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
+const lb=document.getElementById('lb');
+$('.z').forEach(b=>b.onclick=()=>{const i=b.querySelector('img'),l=lb.querySelector('img');l.src=i.src;l.alt=i.alt;lb.querySelector('p').textContent=b.dataset.c;lb.showModal()});
+lb.onclick=e=>{if(e.target===lb)lb.close()};
+const f=document.getElementById('res');
+const LIVE=true,msg=document.getElementById('msg');
+f.onsubmit=async e=>{e.preventDefault();if(!LIVE){msg.textContent='Preview only: bookings are sent once the site is deployed.';return}
+const b=f.querySelector('button'),d=Object.fromEntries(new FormData(f));b.disabled=true;msg.textContent='Sending…';
+const r=await fetch('/api/reservations',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).catch(()=>null),j=r&&await r.json().catch(()=>({}));
+msg.textContent=r&&r.ok?`Yay, ${d.n}! Your request is in. We’ll call you to confirm.`:(j&&j.error)||'Couldn’t send your request. Please call us.';if(r&&r.ok)f.reset();b.disabled=false};
+const belt=document.querySelector('.belt'),pz=belt.querySelector('.pause');belt.querySelector('.track').append(belt.querySelector('.set').cloneNode(true));
+pz.onclick=()=>{const on=belt.classList.toggle('stop');pz.setAttribute('aria-pressed',on);pz.textContent=on?'Play':'Pause'};
+const now=new Date();f.d.min=new Date(now-now.getTimezoneOffset()*6e4).toISOString().slice(0,10);
+document.getElementById('yr').textContent=now.getFullYear();
+if('IntersectionObserver'in window){document.documentElement.classList.add('js');const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');o.unobserve(e.target)}}),{rootMargin:'0px 0px -40px'});$('.rv').forEach(x=>o.observe(x))}
+</script></body></html>
